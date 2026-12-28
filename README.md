@@ -6,8 +6,8 @@
 
 [![React](https://img.shields.io/badge/Frontend-React%2019-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Build-Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
-[![Python](https://img.shields.io/badge/Backend-Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org/)
-[![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Node.js](https://img.shields.io/badge/Backend-Node.js%2024-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/API-Express%205-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
 
 **[Live Demo](https://intervista-ai.vercel.app/) · [GitHub Repository](https://github.com/zaid786-collab/Intervista-AI)**
 
@@ -46,14 +46,14 @@ The project gave me practical experience in designing and developing a full-stac
 | Layer | Technologies |
 |---|---|
 | **Frontend** | React 19, JavaScript, Vite, HTML, CSS |
-| **Backend** | Python, FastAPI |
-| **Database** | SQLite, SQLAlchemy |
+| **Backend** | Node.js 24, Express 5, JavaScript |
+| **Database** | SQLite (`node:sqlite`), PostgreSQL (`pg`) |
 | **Deployment** | Vercel (Frontend) |
 | **Development Tools** | Git, GitHub, Docker |
 
 ## System Overview
 
-The application uses a frontend-backend architecture. The React frontend provides the user interface and communicates with the FastAPI backend through API endpoints. The backend handles application logic, data operations, and integration with the AI functionality. SQLAlchemy is used for database interaction.
+The application uses a frontend-backend architecture. The React frontend provides the user interface and communicates with the Node.js / Express backend through REST API endpoints. The backend handles application logic, data operations, and integration with the AI functionality, supporting both SQLite (`node:sqlite`) and PostgreSQL (`pg`).
 
 ## Project Structure
 
@@ -62,8 +62,9 @@ Intervista-AI/
 ├── frontend/          # React + Vite application
 │   ├── public/
 │   └── src/
-├── Backend/           # FastAPI backend
-│   └── app/
+├── Backend/           # Node.js / Express backend
+│   ├── server.js
+│   └── src/
 ├── assets/            # Project images and visual assets
 ├── package.json
 └── README.md
@@ -73,8 +74,7 @@ Intervista-AI/
 
 ### Prerequisites
 
-- Node.js and npm
-- Python 3.10+
+- Node.js 22.13+ (24 recommended) and npm
 - Git
 
 ### 1. Clone the repository
@@ -97,44 +97,36 @@ Open a new terminal:
 
 ```bash
 cd Backend
-python -m venv venv
+npm install
 ```
 
-Activate the virtual environment:
-
-```bash
-# Windows
-.\venv\Scripts\activate
-
-# macOS / Linux
-source venv/bin/activate
-```
-
-Install the Python dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Configure the environment variables required by the backend in a `.env` file. Add your own API keys and credentials where applicable; do not commit secrets to GitHub.
+Configure the environment variables required by the backend in a `.env` file (see `Backend/.env.example`). Add your own API keys and credentials where applicable; do not commit secrets to GitHub.
 
 ### 4. Start the application
 
-Run the frontend using the script configured in the frontend package:
+From the repository root, run both frontend and backend together:
 
 ```bash
-npm run dev
+npm run dev:all
 ```
 
-Start the backend using the project's configured FastAPI entry point.
+Or run them separately:
+
+```bash
+# Frontend
+npm run dev
+
+# Backend (http://localhost:8000)
+npm run backend
+```
 
 ## Learning Outcomes
 
 Through this project, I gained hands-on experience with:
 
-- Building a full-stack application using React and FastAPI.
+- Building a full-stack JavaScript application using React and Node.js / Express.
 - Designing and consuming REST APIs.
-- Managing application data using SQLite and SQLAlchemy.
+- Managing application data using SQLite (`node:sqlite`) and PostgreSQL (`pg`).
 - Implementing authentication and application workflows.
 - Integrating AI-powered functionality into a web application.
 - Using Git and GitHub for version control.

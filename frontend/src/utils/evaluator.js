@@ -872,7 +872,7 @@ export function evaluateSingleQuestion(questionObj, company = "Google", role = "
 }
 
 /**
- * Execute evaluation via FastAPI backend or fallback to local evaluator.
+ * Execute evaluation via Node.js/Express backend or fallback to local evaluator.
  */
 export async function evaluateQuestionAPI(payload) {
   const candidateBases = ["http://127.0.0.1:8000", "http://localhost:8000", ""];

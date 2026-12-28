@@ -1,8 +1,8 @@
+node_modules
 .env
-.venv
-venv
-__pycache__
-*.pyc
 *.db
-.git
-.gitignore
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.log

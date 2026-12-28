@@ -1,20 +1,35 @@
 {
   "name": "intervista-ai-backend",
-  "version": "1.0.0",
-  "description": "Backend for Intervista AI",
+  "version": "2.0.0",
+  "description": "Node.js / Express Backend for Intervista AI",
   "main": "server.js",
   "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "seed": "node -e \"import('./src/seed.js').then(m => m.seedDatabase())\""
   },
-  "keywords": [],
+  "keywords": [
+    "intervista-ai",
+    "express",
+    "nodejs",
+    "interview"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "bcryptjs": "^3.0.2",
     "cors": "^2.8.6",
+    "dotenv": "^17.2.2",
     "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.2",
     "jspdf": "^4.2.1",
-    "jspdf-autotable": "^5.0.8"
+    "jspdf-autotable": "^5.0.8",
+    "multer": "^2.0.2",
+    "nodemailer": "^7.0.5",
+    "pg": "^8.16.3"
   }
 }

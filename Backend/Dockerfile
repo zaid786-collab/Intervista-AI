@@ -1,13 +1,14 @@
-FROM python:3.12-slim
+FROM node:24-slim
 
 WORKDIR /app
 
-COPY requirements.txt .
+COPY package.json package-lock.json* ./
 
-RUN pip install --no-cache-dir -r requirements.txt
+RUN npm install --omit=dev
 
-COPY app ./app
+COPY server.js ./
+COPY src ./src
 
 EXPOSE 8000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["node", "server.js"]
